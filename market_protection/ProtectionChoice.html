@@ -1,0 +1,47 @@
+{{ extends "global/Page.html" }}
+{{ load otree }}
+
+{{ block title }}
+    Fase 1: Scegli la Protezione
+{{ endblock }}
+
+{{ block content }}
+    <div class="card mb-3">
+        <div class="card-body">
+            <p>Hai una dotazione iniziale di <strong>{{ Constants.INITIAL_BALANCE }} ECU</strong>.</p>
+            <p><span class="text-primary">Le palline BLU sono VINCENTI ({{ Constants.WINNING_AMOUNT }} ECU)</span>, <span class="text-danger">le palline ROSSE sono PERDENTI (0 ECU)</span>.</p>
+            <p>Scegli il tuo livello di protezione:</p>
+
+            <div class="form-group">
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="protection_choice" id="opt0" value="0" required>
+                    <label class="form-check-label" for="opt0">
+                        <strong>Nessuna protezione</strong> - Costo: 0 ECU
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="protection_choice" id="opt1" value="1">
+                    <label class="form-check-label" for="opt1">
+                        <strong>Protezione 1</strong> - Costo: 1 ECU, Sostituisci 15 palline rosse con blu
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="protection_choice" id="opt2" value="2">
+                    <label class="form-check-label" for="opt2">
+                        <strong>Protezione 2</strong> - Costo: 2 ECU, Sostituisci 25 palline rosse con blu
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="protection_choice" id="opt3" value="3">
+                    <label class="form-check-label" for="opt3">
+                        <strong>Protezione 3</strong> - Costo: 3 ECU, Sostituisci 35 palline rosse con blu
+                    </label>
+                </div>
+            </div>
+
+            {{ formfield_errors 'protection_choice' }}
+        </div>
+    </div>
+
+    <button class="otree-btn-next btn btn-primary">Continuare</button>
+{{ endblock }}

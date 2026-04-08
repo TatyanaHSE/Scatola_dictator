@@ -1,0 +1,37 @@
+{{ extends "global/Page.html" }}
+{{ load otree }}
+
+{{ block title }}
+    Benvenuto
+{{ endblock }}
+
+{{ block content }}
+    <div class="card">
+        <div class="card-body">
+            <p>Grazie per aver accettato di partecipare a questo esperimento.</p>
+
+            <h5>Informazioni generali</h5>
+            <p>L'esperimento utilizza una valuta sperimentale chiamata ECU (Unità Monetaria Sperimentale).</p>
+            <p><strong>Tasso di conversione:</strong> 1 ECU = {{ Constants.EXCHANGE_RATE }} EUR.</p>
+            <p><strong>Dotazione iniziale:</strong>ogni partecipante riceve 5 ECU all'inizio della sessione.</p>
+            <p>Il pagamento finale dipende dalle tue decisioni e da un'estrazione casuale. I pagamenti vengono effettuati in forma privata al termine della sessione.</p>
+
+            <h5>Struttura dello studio</h5>
+            <p>L'esperimento si compone di due fasi:</p>
+            <ul>
+                <li><strong>Fase 1:</strong> Scatola</li>
+                <li><strong>Fase 2:</strong> Scelta</li>
+            </ul>
+            <p>Riceverai istruzioni dettagliate per ciascuna fase prima che abbia inizio.</p>
+
+            <h5>Regole importanti</h5>
+            <ul>
+                <li>Lo studio è anonimo. Le tue decisioni e risposte non saranno collegate alla tua identità.</li>
+                <li>Non esistono scelte "giuste" o "sbagliate". Ti chiediamo di fare le scelte che meglio riflettono le tue preferenze.</li>
+                <li>Prenderai le decisioni in modo autonomo al tuo computer. Ti preghiamo di non comunicare con gli altri partecipanti.</li>
+            </ul>
+        </div>
+    </div>
+
+    <button class="otree-btn-next btn btn-primary">Continuare</button>
+{{ endblock }}

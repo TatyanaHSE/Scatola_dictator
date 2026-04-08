@@ -1,0 +1,40 @@
+{{ extends "global/Page.html" }}
+{{ load otree }}
+
+{{ block title }}
+    Istruzioni Fase 1
+{{ endblock }}
+
+{{ block content }}
+    <div class="card">
+        <div class="card-body">
+            <h5>Fase 1: Lotteria</h5>
+
+            <p>Nella Fase 1, vedrai sullo schermo una Scatola contenente palline rosse e blu in movimento.</p>
+
+            <p><strong>Pagamenti:</strong></p>
+            <ul>
+                <li>Se la pallina estratta è <span class="text-primary">BLU</span>, ricevi <strong>{{ Constants.WINNING_AMOUNT }} ECU</strong>.</li>
+                <li>Se la pallina estratta è <span class="text-danger">ROSSA</span>, ricevi <strong>0 ECU</strong>.</li>
+            </ul>
+
+            <p>Ricorda che hai inoltre una dotazione iniziale di <strong>{{ Constants.INITIAL_BALANCE }} ECU</strong>.</p>
+
+            <hr>
+
+            <h5>Visualizzazione della Scatola</h5>
+            <p>Di seguito è mostrata una visualizzazione della scatola. Le palline si muovono in modo casuale all'interno. Una pallina verrà estratta a caso alla fine del round.</p>
+
+            <!-- Вставляем визуализацию -->
+            {% include 'common/AmbiguityBoxVisualization.html' %}
+
+            <hr>
+
+            <p>Una pallina verrà estratta a caso dalla scatola. Non effettuerai alcuna scelta prima dell'estrazione. Il tuo pagamento dipende esclusivamente dal colore della pallina estratta.</p>
+
+            <p>Il tuo guadagno totale della Fase 1 = <strong>{{ Constants.INITIAL_BALANCE }} ECU</strong> (dotazione iniziale) + (<strong>{{ Constants.WINNING_AMOUNT }} ECU</strong> se blu, 0 se rossa).</p>
+        </div>
+    </div>
+
+    <button class="otree-btn-next btn btn-primary">Continuare</button>
+{{ endblock }}

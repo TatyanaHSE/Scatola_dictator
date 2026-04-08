@@ -1,0 +1,195 @@
+{{ extends "global/Page.html" }}
+{{ load otree }}
+
+{{ block title }}
+    Comprensione Gioco
+{{ endblock }}
+
+{{ block content }}
+    <div class="card">
+        <div class="card-body">
+            <p>Rispondi alle seguenti domande per verificare la tua comprensione. Devi rispondere correttamente a tutte le domande per procedere.</p>
+
+            <style>
+                .question-container { margin-bottom: 30px; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+                .correct-bg { background-color: #d4edda !important; border-color: #c3e6cb !important; }
+                .incorrect-bg { background-color: #f8d7da !important; border-color: #f5c6cb !important; }
+                .feedback { margin-top: 10px; padding: 10px; display: none; }
+                .correct-feedback { color: #155724; background-color: #d4edda; border: 1px solid #c3e6cb; border-radius: 5px; padding: 10px; }
+                .incorrect-feedback { color: #721c24; background-color: #f8d7da; border: 1px solid #f5c6cb; border-radius: 5px; padding: 10px; }
+                .retry-message { margin-top: 10px; color: #dc3545; font-weight: bold; display: none; }
+            </style>
+
+            <!-- Domanda 1 -->
+            <div class="question-container" id="q1-container">
+                <h5>Domanda 1</h5>
+                <p>Quanti ECU riceve il Giocatore A all'inizio della Fase 2?</p>
+                <div>
+                    <label class="d-block"><input type="radio" name="q1" value="0"> 0 ECU</label>
+                    <label class="d-block mt-2"><input type="radio" name="q1" value="10"> 10 ECU</label>
+                    <label class="d-block mt-2"><input type="radio" name="q1" value="20"> 20 ECU</label>
+                    <label class="d-block mt-2"><input type="radio" name="q1" value="depends"> Dipende dalla decisione del Giocatore A</label>
+                </div>
+                <div id="q1-feedback" class="feedback"></div>
+                <input type="hidden" name="comp_dictator_q1" id="comp_dictator_q1" value="">
+            </div>
+
+            <!-- Domanda 2 -->
+            <div class="question-container" id="q2-container">
+                <h5>Domanda 2</h5>
+                <p>Quanti ECU riceve il Giocatore B all'inizio della Fase 2?</p>
+                <div>
+                    <label class="d-block"><input type="radio" name="q2" value="0"> 0 ECU</label>
+                    <label class="d-block mt-2"><input type="radio" name="q2" value="10"> 10 ECU</label>
+                    <label class="d-block mt-2"><input type="radio" name="q2" value="20"> 20 ECU</label>
+                    <label class="d-block mt-2"><input type="radio" name="q2" value="same"> Gli stessi del Giocatore A</label>
+                </div>
+                <div id="q2-feedback" class="feedback"></div>
+                <input type="hidden" name="comp_dictator_q2" id="comp_dictator_q2" value="">
+            </div>
+
+            <!-- Domanda 3 -->
+            <div class="question-container" id="q3-container">
+                <h5>Domanda 3</h5>
+                <p>Chi decide quanti ECU verranno trasferiti al Giocatore B?</p>
+                <div>
+                    <label class="d-block"><input type="radio" name="q3" value="a"> Il Giocatore A prende la decisione, il Giocatore B non può influenzarla</label>
+                    <label class="d-block mt-2"><input type="radio" name="q3" value="b"> Il Giocatore B prende la decisione, il Giocatore A non può influenzarla</label>
+                    <label class="d-block mt-2"><input type="radio" name="q3" value="c"> Il Giocatore A e il Giocatore B decidono simultaneamente</label>
+                    <label class="d-block mt-2"><input type="radio" name="q3" value="d"> Il computer determina casualmente l'importo del trasferimento</label>
+                </div>
+                <div id="q3-feedback" class="feedback"></div>
+                <input type="hidden" name="comp_dictator_q3" id="comp_dictator_q3" value="">
+            </div>
+
+            <!-- Domanda 4 -->
+            <div class="question-container" id="q4-container">
+                <h5>Domanda 4</h5>
+                <p>Se il Giocatore A trasferisce 3 ECU al Giocatore B, quanti ECU trattiene il Giocatore A?</p>
+                <div>
+                    <label class="d-block"><input type="radio" name="q4" value="3"> 3 ECU</label>
+                    <label class="d-block mt-2"><input type="radio" name="q4" value="7"> 7 ECU</label>
+                    <label class="d-block mt-2"><input type="radio" name="q4" value="10"> 10 ECU</label>
+                    <label class="d-block mt-2"><input type="radio" name="q4" value="13"> 13 ECU</label>
+                </div>
+                <div id="q4-feedback" class="feedback"></div>
+                <input type="hidden" name="comp_dictator_q4" id="comp_dictator_q4" value="">
+            </div>
+
+            <!-- Domanda 5 -->
+            <div class="question-container" id="q5-container">
+                <h5>Domanda 5</h5>
+                <p>Se il Giocatore A trasferisce 3 ECU al Giocatore B, quanti ECU riceve il Giocatore B?</p>
+                <div>
+                    <label class="d-block"><input type="radio" name="q5" value="0"> 0 ECU</label>
+                    <label class="d-block mt-2"><input type="radio" name="q5" value="3"> 3 ECU</label>
+                    <label class="d-block mt-2"><input type="radio" name="q5" value="7"> 7 ECU</label>
+                    <label class="d-block mt-2"><input type="radio" name="q5" value="10"> 10 ECU</label>
+                </div>
+                <div id="q5-feedback" class="feedback"></div>
+                <input type="hidden" name="comp_dictator_q5" id="comp_dictator_q5" value="">
+            </div>
+
+            <!-- Domanda 6 -->
+            <div class="question-container" id="q6-container">
+                <h5>Domanda 6</h5>
+                <p>In che modo i tuoi guadagni totali dipendono dalla Fase 2 se sei il Giocatore A?</p>
+                <div>
+                    <label class="d-block"><input type="radio" name="q6" value="a"> Guadagno totale = {{ Constants.INITIAL_BALANCE }} + risultato netto della Fase 1 + ({{ Constants.DICTATOR_ENDOWMENT }} - il mio trasferimento)</label>
+                    <label class="d-block mt-2"><input type="radio" name="q6" value="b"> Guadagno totale = {{ Constants.INITIAL_BALANCE }} + risultato netto della Fase 1 + (il mio trasferimento)</label>
+                    <label class="d-block mt-2"><input type="radio" name="q6" value="c"> Guadagno totale = risultato netto della Fase 1 + {{ Constants.INITIAL_BALANCE }}</label>
+                    <label class="d-block mt-2"><input type="radio" name="q6" value="d"> Guadagno totale = solo ciò che ho trattenuto nella Fase 2</label>
+                </div>
+                <div id="q6-feedback" class="feedback"></div>
+                <input type="hidden" name="comp_dictator_q6" id="comp_dictator_q6" value="">
+            </div>
+
+            <!-- Domanda 7 -->
+            <div class="question-container" id="q7-container">
+                <h5>Domanda 7</h5>
+                <p>In che modo i tuoi guadagni totali dipendono dalla Fase 2 se sei il Giocatore B (ricevente)?</p>
+                <div>
+                    <label class="d-block"><input type="radio" name="q7" value="a"> Guadagno totale = {{ Constants.INITIAL_BALANCE }} + risultato netto della Fase 1 + (trasferimento dal Giocatore A)</label>
+                    <label class="d-block mt-2"><input type="radio" name="q7" value="b"> Guadagno totale = {{ Constants.INITIAL_BALANCE }} + risultato netto della Fase 1</label>
+                    <label class="d-block mt-2"><input type="radio" name="q7" value="c"> Guadagno totale = risultato netto della Fase 1 + (trasferimento dal Giocatore A)</label>
+                    <label class="d-block mt-2"><input type="radio" name="q7" value="d"> Guadagno totale = solo il trasferimento dal Giocatore A</label>
+                </div>
+                <div id="q7-feedback" class="feedback"></div>
+                <input type="hidden" name="comp_dictator_q7" id="comp_dictator_q7" value="">
+            </div>
+
+            <p>Rispondi alle seguenti domande per verificare la tua comprensione. Devi rispondere correttamente a tutte le domande per procedere.</p>
+
+            <button type="button" class="btn btn-primary" id="submit-btn">Continuare</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const correct = { 1: '10', 2: '0', 3: 'a', 4: '7', 5: '3', 6: 'a', 7: 'a' };
+
+            const submitBtn = document.getElementById('submit-btn');
+
+            function checkAndSubmit() {
+                let allCorrect = true;
+                let anyAnswered = false;
+
+                for (let i = 1; i <= 7; i++) {
+                    let selected = document.querySelector('input[name="q' + i + '"]:checked');
+                    let container = document.getElementById('q' + i + '-container');
+                    let feedback = document.getElementById('q' + i + '-feedback');
+                    let hidden = document.getElementById('comp_dictator_q' + i);
+
+                    if (selected) {
+                        anyAnswered = true;
+                        hidden.value = selected.value;
+
+                        if (selected.value === correct[i]) {
+                            container.classList.add('correct-bg');
+                            container.classList.remove('incorrect-bg');
+                            feedback.innerHTML = '<div class="correct-feedback">✓ Corretto!</div>';
+                            feedback.style.display = 'block';
+                        } else {
+                            container.classList.add('incorrect-bg');
+                            container.classList.remove('correct-bg');
+                            feedback.innerHTML = '<div class="incorrect-feedback">Errato</div>';
+                            feedback.style.display = 'block';
+                            allCorrect = false;
+                        }
+                    } else {
+                        container.classList.add('incorrect-bg');
+                        container.classList.remove('correct-bg');
+                        feedback.innerHTML = '<div class="incorrect-feedback">Seleziona una risposta.</div>';
+                        feedback.style.display = 'block';
+                        allCorrect = false;
+                    }
+                }
+
+                if (!anyAnswered) {
+                    alert('Rispondi a tutte le domande prima di continuare.');
+                    return;
+                }
+
+                if (allCorrect) {
+                    document.querySelector('form').submit();
+                } else {
+                    for (let i = 1; i <= 7; i++) {
+                        let selected = document.querySelector('input[name="q' + i + '"]:checked');
+                        if (selected && selected.value !== correct[i]) {
+                            document.querySelectorAll('input[name="q' + i + '"]').forEach(r => r.checked = false);
+                            document.getElementById('comp_dictator_q' + i).value = '';
+                            let container = document.getElementById('q' + i + '-container');
+                            let feedback = document.getElementById('q' + i + '-feedback');
+                            container.classList.remove('correct-bg', 'incorrect-bg');
+                            feedback.innerHTML = '';
+                            feedback.style.display = 'none';
+                        }
+                    }
+                    alert('Alcune risposte sono errate. Correggile e riprova.');
+                }
+            }
+
+            submitBtn.addEventListener('click', checkAndSubmit);
+        });
+    </script>
+{{ endblock }}

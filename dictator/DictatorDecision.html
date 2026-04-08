@@ -1,0 +1,53 @@
+{{ extends "global/Page.html" }}
+{{ load otree }}
+
+{{ block title }}
+    La Tua Decisione
+{{ endblock }}
+
+{{ block content }}
+    <div class="card">
+        <div class="card-body">
+            <h5>Sei il Giocatore A.</h5>
+            <p>Hai <strong>10 ECU</strong>.</p>
+            <p>Quanti ECU vuoi trasferire al Giocatore B?</p>
+
+            <div class="form-group">
+                <input type="number" name="transfer_sent" id="transfer_sent" min="0" max="10" step="1" class="form-control" style="width: 100px;" value="0" required>
+                {{ formfield_errors 'transfer_sent' }}
+            </div>
+
+            <p>Se invii <span id="display">0</span> ECU:</p>
+            <ul>
+                <li>Trattieni: <span id="keep">10</span> ECU</li>
+                <li>Il Giocatore B riceve: <span id="receive">0</span> ECU</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const input = document.getElementById('transfer_sent');
+            const display = document.getElementById('display');
+            const keep = document.getElementById('keep');
+            const receive = document.getElementById('receive');
+
+            input.addEventListener('input', function(e) {
+                let val = parseInt(e.target.value) || 0;
+                val = Math.min(10, Math.max(0, val));
+                e.target.value = val;
+                display.textContent = val;
+                keep.textContent = 10 - val;
+                receive.textContent = val;
+            });
+
+            // Инициализация при загрузке
+            let val = parseInt(input.value) || 0;
+            display.textContent = val;
+            keep.textContent = 10 - val;
+            receive.textContent = val;
+        });
+    </script>
+
+    <button class="otree-btn-next btn btn-primary">Continuare</button>
+{{ endblock }}

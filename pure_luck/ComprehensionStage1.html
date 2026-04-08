@@ -1,0 +1,164 @@
+{{ extends "global/Page.html" }}
+{{ load otree }}
+
+{{ block title }}
+    Comprensione Fase 1
+{{ endblock }}
+
+{{ block content }}
+    <div class="card">
+        <div class="card-body">
+            <p>Rispondi alle seguenti domande per verificare la tua comprensione. Devi rispondere correttamente a tutte le domande per procedere.</p>
+
+            <style>
+                .question-container { margin-bottom: 30px; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+                .correct-bg { background-color: #d4edda !important; border-color: #c3e6cb !important; }
+                .incorrect-bg { background-color: #f8d7da !important; border-color: #f5c6cb !important; }
+                .feedback { margin-top: 10px; padding: 10px; display: none; }
+                .correct-feedback { color: #155724; background-color: #d4edda; border: 1px solid #c3e6cb; border-radius: 5px; padding: 10px; }
+                .incorrect-feedback { color: #721c24; background-color: #f8d7da; border: 1px solid #f5c6cb; border-radius: 5px; padding: 10px; }
+                .retry-message { margin-top: 10px; color: #dc3545; font-weight: bold; display: none; }
+            </style>
+
+            <!-- Domanda 1 -->
+            <div class="question-container" id="q1-container">
+                <h5>Domanda 1</h5>
+                <p>Nella Fase 1:</p>
+                <div>
+                    <label class="d-block"><input type="radio" name="q1" value="a"> Non modifico la composizione della scatola e l'esito è determinato in modo casuale.</label>
+                    <label class="d-block mt-2"><input type="radio" name="q1" value="b"> Scelgo se vincere o perdere.</label>
+                    <label class="d-block mt-2"><input type="radio" name="q1" value="c"> Ricevo 20 ECU indipendentemente dal colore della pallina estratta.</label>
+                </div>
+                <div id="q1-feedback" class="feedback"></div>
+                <input type="hidden" name="comp_stage1_q1" id="comp_stage1_q1" value="">
+            </div>
+
+            <!-- Domanda 2 -->
+            <div class="question-container" id="q2-container">
+                <h5>Domanda 2</h5>
+                <p>Se estrai una pallina blu, quanti ECU ricevi per la Fase 1 (prima di aggiungere la dotazione iniziale e la Fase 2)?</p>
+                <div>
+                    <label class="d-block"><input type="radio" name="q2" value="a"> 20 ECU</label>
+                    <label class="d-block mt-2"><input type="radio" name="q2" value="b"> 10 ECU</label>
+                    <label class="d-block mt-2"><input type="radio" name="q2" value="c"> 0 ECU</label>
+                    <label class="d-block mt-2"><input type="radio" name="q2" value="d"> 5 ECU</label>
+                </div>
+                <div id="q2-feedback" class="feedback"></div>
+                <input type="hidden" name="comp_stage1_q2" id="comp_stage1_q2" value="">
+            </div>
+
+            <!-- Domanda 3 -->
+            <div class="question-container" id="q3-container">
+                <h5>Domanda 3</h5>
+                <p>Quanti ECU ricevi garantiti prima dell'inizio della Fase 1?</p>
+                <div>
+                    <label class="d-block"><input type="radio" name="q3" value="a"> 0 ECU</label>
+                    <label class="d-block mt-2"><input type="radio" name="q3" value="b"> 5 ECU</label>
+                    <label class="d-block mt-2"><input type="radio" name="q3" value="c"> 10 ECU</label>
+                    <label class="d-block mt-2"><input type="radio" name="q3" value="d"> Dipende dalla mia decisione</label>
+                </div>
+                <div id="q3-feedback" class="feedback"></div>
+                <input type="hidden" name="comp_stage1_q3" id="comp_stage1_q3" value="">
+            </div>
+
+            <!-- Domanda 4 -->
+            <div class="question-container" id="q4-container">
+                <h5>Domanda 4</h5>
+                <p>Posso influenzare la probabilità di estrarre una pallina rossa o blu prima dell'estrazione?</p>
+                <div>
+                    <label class="d-block"><input type="radio" name="q4" value="a"> Sì, posso ridurre il numero di palline blu pagando ECU.</label>
+                    <label class="d-block mt-2"><input type="radio" name="q4" value="b"> Sì, posso ridurre il numero di palline rosse senza pagamento.</label>
+                    <label class="d-block mt-2"><input type="radio" name="q4" value="c"> No, non faccio alcuna scelta e mi limito a osservare l'estrazione.</label>
+                </div>
+                <div id="q4-feedback" class="feedback"></div>
+                <input type="hidden" name="comp_stage1_q4" id="comp_stage1_q4" value="">
+            </div>
+
+            <!-- Domanda 5 -->
+            <div class="question-container" id="q5-container">
+                <h5>Domanda 5</h5>
+                <p>I tuoi guadagni totali in ECU per la Fase 1 sono calcolati come:</p>
+                <div>
+                    <label class="d-block"><input type="radio" name="q5" value="a"> 5 + risultato netto della Fase 1</label>
+                    <label class="d-block mt-2"><input type="radio" name="q5" value="b"> Sempre 20 ECU</label>
+                    <label class="d-block mt-2"><input type="radio" name="q5" value="c"> Sempre 10 ECU</label>
+                </div>
+                <div id="q5-feedback" class="feedback"></div>
+                <input type="hidden" name="comp_stage1_q5" id="comp_stage1_q5" value="">
+            </div>
+
+            <p>Rispondi alle seguenti domande per verificare la tua comprensione. Devi rispondere correttamente a tutte le domande per procedere.</p>
+
+            <button type="button" class="btn btn-primary" id="submit-btn">Continuare</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const correct = { 1: 'a', 2: 'b', 3: 'b', 4: 'c', 5: 'a' };
+
+            const submitBtn = document.getElementById('submit-btn');
+
+            function checkAndSubmit() {
+                let allCorrect = true;
+                let anyAnswered = false;
+
+                for (let i = 1; i <= 5; i++) {
+                    let selected = document.querySelector('input[name="q' + i + '"]:checked');
+                    let container = document.getElementById('q' + i + '-container');
+                    let feedback = document.getElementById('q' + i + '-feedback');
+                    let hidden = document.getElementById('comp_stage1_q' + i);
+
+                    if (selected) {
+                        anyAnswered = true;
+                        hidden.value = selected.value;
+
+                        if (selected.value === correct[i]) {
+                            container.classList.add('correct-bg');
+                            container.classList.remove('incorrect-bg');
+                            feedback.innerHTML = '<div class="correct-feedback">✓ Corretto!</div>';
+                            feedback.style.display = 'block';
+                        } else {
+                            container.classList.add('incorrect-bg');
+                            container.classList.remove('correct-bg');
+                            feedback.innerHTML = '<div class="incorrect-feedback">Errato</div>';
+                            feedback.style.display = 'block';
+                            allCorrect = false;
+                        }
+                    } else {
+                        container.classList.add('incorrect-bg');
+                        container.classList.remove('correct-bg');
+                        feedback.innerHTML = '<div class="incorrect-feedback">Seleziona una risposta.</div>';
+                        feedback.style.display = 'block';
+                        allCorrect = false;
+                    }
+                }
+
+                if (!anyAnswered) {
+                    alert('Rispondi a tutte le domande prima di continuare.');
+                    return;
+                }
+
+                if (allCorrect) {
+                    document.querySelector('form').submit();
+                } else {
+                    for (let i = 1; i <= 5; i++) {
+                        let selected = document.querySelector('input[name="q' + i + '"]:checked');
+                        if (selected && selected.value !== correct[i]) {
+                            document.querySelectorAll('input[name="q' + i + '"]').forEach(r => r.checked = false);
+                            document.getElementById('comp_stage1_q' + i).value = '';
+                            let container = document.getElementById('q' + i + '-container');
+                            let feedback = document.getElementById('q' + i + '-feedback');
+                            container.classList.remove('correct-bg', 'incorrect-bg');
+                            feedback.innerHTML = '';
+                            feedback.style.display = 'none';
+                        }
+                    }
+                    alert('Alcune risposte sono errate. Correggile e riprova.');
+                }
+            }
+
+            submitBtn.addEventListener('click', checkAndSubmit);
+        });
+    </script>
+{{ endblock }}

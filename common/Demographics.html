@@ -1,0 +1,229 @@
+{{ extends "global/Page.html" }}
+{{ load otree }}
+
+{{ block title }}
+    Dati demografici
+{{ endblock }}
+
+{{ block content }}
+    <div class="card">
+        <div class="card-body">
+            <p>Rispondi alle seguenti domande.</p>
+
+            <style>
+                .question-container { margin-bottom: 30px; padding: 15px; border: 1px solid #ddd; border-radius: 5px; background: #f8f9fa; }
+                .radio-group-horizontal { display: flex; justify-content: space-between; margin: 15px 0 10px 0; }
+                .radio-group-horizontal label { text-align: center; flex: 1; cursor: pointer; }
+                .radio-group-horizontal input { display: block; margin: 0 auto 5px auto; cursor: pointer; }
+                .scale-labels { display: flex; justify-content: space-between; margin-top: 5px; font-size: 12px; color: #666; }
+                .scale-labels span { flex: 1; text-align: center; }
+                .question-error { color: #dc3545; font-size: 0.9em; margin-top: 8px; display: none; }
+                .border-danger { border: 1px solid #dc3545 !important; }
+                .slider-container { margin: 20px 0; }
+                .slider-label { margin-bottom: 10px; font-weight: 500; }
+            </style>
+
+            <!-- Question 1: Year of birth -->
+            <div class="question-container">
+                <label><strong>1. Inserisci il tuo anno di nascita.</strong></label>
+                <input type="number" name="age" min="1900" max="2020" class="form-control" style="width: 150px;" required>
+                {{ formfield_errors 'age' }}
+            </div>
+
+            <!-- Question 2: Gender -->
+            <div class="question-container">
+                <label><strong>2. Indica il tuo genere:</strong></label>
+                <select name="gender" class="form-control" style="width: 150px;" required>
+                    <option value="" disabled selected>Scelga...</option>
+                    <option value="Female">Femmina</option>
+                    <option value="Male">Maschio</option>
+                </select>
+                {{ formfield_errors 'gender' }}
+            </div>
+
+            <!-- Question 3: Education -->
+            <div class="question-container">
+                <label><strong>3. Se sei uno studente o una studentessa, seleziona il tuo ambito di studi:</strong></label>
+                <select name="education" class="form-control" required>
+                    <option value="" disabled selected>Scelga...</option>
+                    <option value="Economics and Management">Economia e managementt</option>
+                    <option value="Mathematical and natural sciences">Scienze matematiche e naturali</option>
+                    <option value="Engineering, Technology and Technical Sciences">Ingegneria, tecnologia e scienze tecniche</option>
+                    <option value="Health Care and Medical Sciences">Scienze della salute e medicina</option>
+                    <option value="Education and Pedagogical Sciences">Scienze dell'educazione e pedagogiche</option>
+                    <option value="Art and culture">Arte e cultura</option>
+                    <option value="Sociology, psychology and philosophy">Sociologia, psicologia e filosofia</option>
+                    <option value="Jurisprudence">Giurisprudenza</option>
+                    <option value="Political sciences and regional studies">Scienze politiche e studi regionali</option>
+                    <option value="Linguistics and literary criticism">Linguistica e critica letteraria</option>
+                    <option value="History and archaeology">Storia e archeologia</option>
+                    <option value="Other areas">Altri ambiti</option>
+                    <option value="I am not a student">Non sono uno studente / Non sono una studentessa</option>
+                </select>
+                {{ formfield_errors 'education' }}
+            </div>
+
+            <!-- Question 4: Experience -->
+            <div class="question-container">
+                <label><strong>4. Hai esperienza precedente con esperimenti in laboratorio?</strong></label>
+                <select name="experience" class="form-control" style="width: 150px;" required>
+                    <option value="" disabled selected>Scelga...</option>
+                    <option value="Yes">Si</option>
+                    <option value="No">No</option>
+                </select>
+                {{ formfield_errors 'experience' }}
+            </div>
+
+            <!-- Question 5: Risk (horizontal radio buttons 1-7) -->
+            <div class="question-container" id="q5-container">
+                <label><strong>5. Come ti poni rispetto al rischio?</strong></label>
+                <div class="radio-group-horizontal">
+                    <label><input type="radio" name="risk" value="1"> 1</label>
+                    <label><input type="radio" name="risk" value="2"> 2</label>
+                    <label><input type="radio" name="risk" value="3"> 3</label>
+                    <label><input type="radio" name="risk" value="4"> 4</label>
+                    <label><input type="radio" name="risk" value="5"> 5</label>
+                    <label><input type="radio" name="risk" value="6"> 6</label>
+                    <label><input type="radio" name="risk" value="7"> 7</label>
+                </div>
+                <div class="scale-labels">
+                    <span>Evito sempre il rischio</span>
+                    <span></span>
+                    <span></span>
+                    <span>Neutrale</span>
+                    <span></span>
+                    <span></span>
+                    <span>Mi piace sempre correre rischi</span>
+                </div>
+                <div id="q5-error" class="question-error">Si prega di selezionare una risposta.</div>
+            </div>
+
+            <!-- Question 6: Financial situation (horizontal radio buttons 1-7) -->
+            <div class="question-container" id="q6-container">
+                <label><strong>6. Quale affermazione descrive meglio la tua situazione finanziaria?</strong></label>
+                <div class="radio-group-horizontal">
+                    <label><input type="radio" name="financial" value="1"> 1</label>
+                    <label><input type="radio" name="financial" value="2"> 2</label>
+                    <label><input type="radio" name="financial" value="3"> 3</label>
+                    <label><input type="radio" name="financial" value="4"> 4</label>
+                    <label><input type="radio" name="financial" value="5"> 5</label>
+                    <label><input type="radio" name="financial" value="6"> 6</label>
+                    <label><input type="radio" name="financial" value="7"> 7</label>
+                </div>
+                <div class="scale-labels">
+                    <span>Non ho abbastanza</span>
+                    <span></span>
+                    <span></span>
+                    <span>Neutrale</span>
+                    <span></span>
+                    <span></span>
+                    <span>Posso permettermi tutto</span>
+                </div>
+                <div id="q6-error" class="question-error">Si prega di selezionare una risposta.</div>
+            </div>
+
+            <!-- Question 7: Trust (horizontal radio buttons 1-7) -->
+            <div class="question-container" id="q7-container">
+                <label><strong>7. Cosa pensi in generale, è possibile fidarsi della maggior parte delle persone, oppure quando si comunica con gli altri è meglio non abbassare mai la guardia?</strong></label>
+                <div class="radio-group-horizontal">
+                    <label><input type="radio" name="trust" value="1"> 1</label>
+                    <label><input type="radio" name="trust" value="2"> 2</label>
+                    <label><input type="radio" name="trust" value="3"> 3</label>
+                    <label><input type="radio" name="trust" value="4"> 4</label>
+                    <label><input type="radio" name="trust" value="5"> 5</label>
+                    <label><input type="radio" name="trust" value="6"> 6</label>
+                    <label><input type="radio" name="trust" value="7"> 7</label>
+                </div>
+                <div class="scale-labels">
+                    <span>Stare attenti</span>
+                    <span></span>
+                    <span></span>
+                    <span>Neutrale</span>
+                    <span></span>
+                    <span></span>
+                    <span>Ci si può fidare</span>
+                </div>
+                <div id="q7-error" class="question-error">Si prega di selezionare una risposta.</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary mt-4" id="submit-btn">Continuare</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Проверка, что все вопросы отвечены
+            const submitBtn = document.getElementById('submit-btn');
+
+            function checkAllAnswered() {
+                let allAnswered = true;
+
+                // Question 5: risk
+                let riskSelected = document.querySelector('input[name="risk"]:checked');
+                let q5Container = document.getElementById('q5-container');
+                let q5Error = document.getElementById('q5-error');
+                if (!riskSelected) {
+                    q5Error.style.display = 'block';
+                    q5Container.classList.add('border-danger');
+                    allAnswered = false;
+                } else {
+                    q5Error.style.display = 'none';
+                    q5Container.classList.remove('border-danger');
+                }
+
+                // Question 6: financial
+                let financialSelected = document.querySelector('input[name="financial"]:checked');
+                let q6Container = document.getElementById('q6-container');
+                let q6Error = document.getElementById('q6-error');
+                if (!financialSelected) {
+                    q6Error.style.display = 'block';
+                    q6Container.classList.add('border-danger');
+                    allAnswered = false;
+                } else {
+                    q6Error.style.display = 'none';
+                    q6Container.classList.remove('border-danger');
+                }
+
+                // Question 7: trust
+                let trustSelected = document.querySelector('input[name="trust"]:checked');
+                let q7Container = document.getElementById('q7-container');
+                let q7Error = document.getElementById('q7-error');
+                if (!trustSelected) {
+                    q7Error.style.display = 'block';
+                    q7Container.classList.add('border-danger');
+                    allAnswered = false;
+                } else {
+                    q7Error.style.display = 'none';
+                    q7Container.classList.remove('border-danger');
+                }
+
+                return allAnswered;
+            }
+
+            // Добавляем обработчики для радио-кнопок
+            document.querySelectorAll('input[name="risk"], input[name="financial"], input[name="trust"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    // Сбрасываем подсветку при изменении ответа
+                    if (this.name === 'risk') {
+                        document.getElementById('q5-container').classList.remove('border-danger');
+                        document.getElementById('q5-error').style.display = 'none';
+                    } else if (this.name === 'financial') {
+                        document.getElementById('q6-container').classList.remove('border-danger');
+                        document.getElementById('q6-error').style.display = 'none';
+                    } else if (this.name === 'trust') {
+                        document.getElementById('q7-container').classList.remove('border-danger');
+                        document.getElementById('q7-error').style.display = 'none';
+                    }
+                });
+            });
+
+            // Проверка при отправке
+            submitBtn.addEventListener('click', function(e) {
+                if (!checkAllAnswered()) {
+                    e.preventDefault();
+                    alert('Please answer all questions before continuing.');
+                }
+            });
+        });
+    </script>
+{{ endblock }}

@@ -1,0 +1,74 @@
+{{ extends "global/Page.html" }}
+{{ load otree }}
+
+{{ block title }}
+    Istruzioni Fase 1
+{{ endblock }}
+
+{{ block content }}
+    <div class="card">
+        <div class="card-body">
+            <h5>Fase 1: Istruzioni per la Scatola</h5>
+
+            <p>Nella fase 1, vedrai una casella di Ambiguità sullo schermo contenente 100 palline di 2 colori: rosso e blu..</p>
+
+            <p><strong>Pagamenti:</strong></p>
+            <ul>
+                <li>Se la pallina estratta è <span class="text-primary">BLU</span>, ricevi <strong>{{ Constants.WINNING_AMOUNT }} ECU</strong>.</li>
+                <li>Se la pallina estratta è <span class="text-danger">ROSSA</span>, ricevi <strong>0 ECU</strong>.</li>
+            </ul>
+
+            <p>Ricorda che hai inoltre una dotazione iniziale di <strong>{{ Constants.INITIAL_BALANCE }} ECU.</strong></p>
+
+            <hr>
+
+            <h5>Visualizzazione della scatola</h5>
+            <p>Di seguito è riportata una visualizzazione della scatola. Le palle si muovono casualmente all'interno. Una palla sarà estratta a caso alla fine del round.</p>
+
+            {% include 'common/AmbiguityBoxVisualization.html' %}
+
+            <hr>
+
+            <h5>Opzioni di Protezione</h5>
+            <p>Prima dell'estrazione, puoi scegliere di pagare un costo per ridurre la tua esposizione all'ambiguità delle palline rosse modificando la composizione della Scatola. Nello specifico, puoi scegliere una delle seguenti opzioni:</p>
+
+            <table class="table table-bordered mt-3">
+                <thead>
+                    <tr>
+                        <th>Opzione</th>
+                        <th>Costo</th>
+                        <th>Cosa cambia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Nessuna protezione</td>
+                        <td>0 ECU</td>
+                        <td>Nessuna modifica</td>
+                    </tr>
+                    <tr>
+                        <td>Protezione 1</td>
+                        <td>1 ECU</td>
+                        <td>15 palline rosse sostituite con palline blu</td>
+                    </tr>
+                    <tr>
+                        <td>Protezione 2</td>
+                        <td>2 ECU</td>
+                        <td>25 palline rosse sostituite con palline blu</td>
+                    </tr>
+                    <tr>
+                        <td>Protezione 3</td>
+                        <td>3 ECU</td>
+                        <td>35 palline rosse sostituite con palline blu</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>Dopo la tua scelta, una pallina verrà estratta a caso dalla scatola finale. Il costo della protezione verrà detratto dai tuoi guadagni della Fase 1.</p>
+
+            <p>I tuoi guadagni netti della Fase 1 = ({{ Constants.WINNING_AMOUNT }} ECU se blu, 0 se rossa) - costo della protezione (se presente).</p>
+        </div>
+    </div>
+
+    <button class="otree-btn-next btn btn-primary">Continuare</button>
+{{ endblock }}

@@ -1,0 +1,40 @@
+{{ extends "global/Page.html" }}
+{{ load otree }}
+
+{{ block title }}
+    Grazie!
+{{ endblock }}
+
+{{ block content }}
+    <div class="card">
+        <div class="card-body">
+            <h4 class="mb-4 text-center">I Tuoi Guadagni Finali</h4>
+
+            <table class="table table-bordered">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Fase</th>
+                        <th>Guadagni (ECU)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Fase 1 - Scatola</th>
+                        <td>{{ stage1_earnings }}</th>
+                    </tr>
+                    <tr>
+                        <td>Fase 2 - Gioco</th>
+                        <td>{{ stage2_earnings }}</th>
+                    </tr>
+                    <tr class="table-success">
+                        <th>Totale</th>
+                        <th>{{ total_ecu }} ECU = {{ total_eur_str }} EUR</th>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="lead text-center mt-4">Grazie per la tua partecipazione!</p>
+            <p class="text-center">Rimani seduto. Lo sperimentatore verrà da te per il pagamento.</p>
+        </div>
+    </div>
+{{ endblock }}

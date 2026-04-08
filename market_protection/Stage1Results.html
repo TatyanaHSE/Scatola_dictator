@@ -1,0 +1,75 @@
+{{ extends "global/Page.html" }}
+{{ load otree }}
+
+{{ block title }}
+    Risultati Fase 1
+{{ endblock }}
+
+{{ block content }}
+    <div class="card mb-3">
+        <div class="card-header">
+            <h4>Esito dell'estrazione</h4>
+        </div>
+        <div class="card-body">
+            {% if player.condition == 'market_for_protection' and player.protection_choice > 0 %}
+                <p>Hai scelto <strong>Protezione {{ player.protection_choice }}</strong> e pagato
+                   <strong>{{ player.protection_cost }}</strong>.</p>
+            {% else %}
+                <p>Non hai scelto la protezione.</p>
+            {% endif %}
+
+            <hr>
+
+            <p class="lead">Pallina estratta:
+                {% if player.drawn_ball == 'blue' %}
+                    <span style="background-color: #0d6efd; color: white; font-size: 24px; padding: 10px 20px; border-radius: 10px; display: inline-block; font-weight: bold;">
+                        BLU - VINCITORE!
+                    </span>
+                {% elif player.drawn_ball == 'red' %}
+                    <span style="background-color: #dc3545; color: white; font-size: 24px; padding: 10px 20px; border-radius: 10px; display: inline-block; font-weight: bold;">
+                        ROSSA - PERDENTE
+                    </span>
+                {% else %}
+                    <span style="color: orange;">Processing result...</span>
+                {% endif %}
+            </p>
+
+            <hr>
+
+            <h4>Calcolo del pagamento della Fase 1:</h4>
+
+            <table class="table table-bordered mt-3">
+                <tr>
+                    <th>Dotazione iniziale</th>
+                    <td>+{{ Constants.INITIAL_BALANCE }} ECU</th>
+                </tr>
+                {% if player.protection_cost > 0 %}
+                <tr>
+                    <th>Protezione pagamento</th>
+                    <td>-{{ player.protection_cost }}</th>
+                </tr>
+                {% endif %}
+                <tr class="table-success">
+                    <th>Esito della lotteria</th>
+                    <td>
+                        {% if player.drawn_ball == 'blue' %}
+                            +{{ Constants.WINNING_AMOUNT }} ECU
+                        {% else %}
+                            +0 ECU
+                        {% endif %}
+                    </th>
+                </tr>
+                <tr class="table-success">
+                    <th>Totale dopo la Fase 1</th>
+                    <th>{{ total_after_stage1 }}</th>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="alert alert-info">
+        <p>Si procederà ora alla fase 2.</p>
+    </div>
+
+    <button class="otree-btn-next btn btn-primary">Continuare</button>
+{{ endblock }}

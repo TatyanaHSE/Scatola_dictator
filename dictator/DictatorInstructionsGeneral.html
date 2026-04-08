@@ -1,0 +1,22 @@
+{{ extends "global/Page.html" }}
+{{ load otree }}
+
+{{ block title }}
+    Fase 2: Gioco
+{{ endblock }}
+
+{{ block content }}
+    <div class="card">
+        <div class="card-body">
+            <p>Verrai ora abbinato in modo casuale e anonimo a un altro partecipante. In ciascuna coppia, un partecipante sarà il Giocatore A e l'altro sarà il Giocatore B.</p>
+
+            <p><strong>Il Giocatore A</strong> riceve una dotazione aggiuntiva di 10 ECU.</p>
+            <p><strong>Il Giocatore A</strong> decide quanti ECU trasferire al Giocatore B e quanti trattenerne. Il Giocatore A può scegliere qualsiasi importo tra 0 e 10 ECU.</p>
+            <p><strong>Il Giocatore B</strong> non deve prendere alcuna decisione e deve accettare l'importo scelto dal Giocatore A.</p>
+
+            <p>Nella schermata successiva, ti verrà comunicato se sei il Giocatore A o il Giocatore B.</p>
+        </div>
+    </div>
+
+    <button class="otree-btn-next btn btn-primary">Continuare</button>
+{{ endblock }}
